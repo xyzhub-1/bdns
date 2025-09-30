@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>jQuery Practicals 8, 9, 10</title>
+  <script src="jquery-3.7.1.min.js"></script>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; }
+    section { border: 1px solid #ccc; padding: 15px; margin: 20px 0; }
+    h2 { background: #f0f0f0; padding: 8px; }
+    button { margin: 5px; }
+  </style>
+</head>
+<body>
+
+  <h1>jQuery Practicals (8, 9, 10)</h1>
+
+  <!-- Practical 8.1 -->
+  <section>
+    <h2>Practical 8.1 – Check contents on button click</h2>
+    <p id="p81">name : rollno</p>
+    <button id="btn81">Click Me</button>
+    <script>
+      $(function(){
+        $("#btn81").click(function(){ alert($("#p81").text()); });
+      });
+    </script>
+  </section>
+
+  <!-- Practical 8.2 -->
+  <section>
+    <h2>Practical 8.2 – Selectors</h2>
+    <p class="class1">name : rollno</p>
+    <p id="id1">name : rollno</p>
+    <h2 id="h2">Welcome name : rollno</h2>
+    <script>
+      $(function(){
+        $(".class1").css("background","lightblue");
+        $("#id1").css("background","pink");
+        $("#h2").css("background","lightgreen");
+      });
+    </script>
+  </section>
+
+  <!-- Practical 8.3 -->
+  <section>
+    <h2>Practical 8.3 – Events (click, hover, on, trigger, off)</h2>
+    <button id="b1">Hover</button><br>
+    <p class="p83">Welcome to the Mulund College</p>
+    <p class="p83">name : rollno</p>
+    <button id="b2">Off</button><br>
+    <p id="t1">Hello name : rollno</p><br>
+    <button id="b3">On</button><br>
+    <input id="input83" type="text" value="name : rollno"><br>
+    <button id="b4">Trigger</button><br>
+    <script>
+      $(function(){
+        $("#b1").hover(function(){ alert("Hello name : rollno"); });
+        $(".p83").on("click", function(){ $(this).css("background","yellow"); });
+        $("#b2").click(function(){ $(".p83").off("click"); });
+        $("#b3").click(function(){ $("#t1").hide(); });
+        $("#input83").select(function(){ $("#input83").after("Text Marked!"); });
+        $("#b4").click(function(){ $("#input83").trigger("select"); });
+      });
+    </script>
+  </section>
+
+  <!-- Practical 8.4 -->
+  <section>
+    <h2>Practical 8.4 – Show/Hide</h2>
+    <p id="p84">name : rollno</p>
+    <button id="hide84">Hide</button>
+    <button id="show84">Show</button>
+    <script>
+      $(function(){
+        $("#hide84").click(function(){ $("#p84").hide(); });
+        $("#show84").click(function(){ $("#p84").show(); });
+      });
+    </script>
+  </section>
+
+  <!-- Practical 8.5 -->
+  <section>
+    <h2>Practical 8.5 – Toggle</h2>
+    <p id="p85">name : rollno</p>
+    <button id="toggle85">Toggle</button>
+    <script>
+      $(function(){
+        $("#toggle85").click(function(){ $("#p85").toggle(); });
+      });
+    </script>
+  </section>
+
+  <!-- Practical 8.6 -->
+  <section>
+    <h2>Practical 8.6 – Fade In/Out</h2>
+    <p id="p86">name : rollno</p>
+    <button id="fadeOut86">Fade Out</button>
+    <button id="fadeIn86">Fade In</button>
+    <script>
+      $(function(){
+        $("#fadeOut86").click(function(){ $("#p86").fadeOut(2000); });
+        $("#fadeIn86").click(function(){ $("#p86").fadeIn(2000); });
+      });
+    </script>
+  </section>
+
+  <!-- Practical 8.7 -->
+  <section>
+    <h2>Practical 8.7 – Fade Toggle</h2>
+    <p id="p87">name : rollno</p>
+    <button id="fadeToggle87">Fade Toggle</button>
+    <script>
+      $(function(){
+        $("#fadeToggle87").click(function(){ $("#p87").fadeToggle(2000); });
+      });
+    </script>
+  </section>
+
+  <!-- Practical 8.8 -->
+  <section>
+    <h2>Practical 8.8 – Slide Up/Down</h2>
+    <p id="p88">name : rollno</p>
+    <button id="slideUp88">Slide Up</button>
+    <button id="slideDown88">Slide Down</button>
+    <script>
+      $(function(){
+        $("#slideUp88").click(function(){ $("#p88").slideUp(2000); });
+        $("#slideDown88").click(function(){ $("#p88").slideDown(2000); });
+      });
+    </script>
+  </section>
+
+  <!-- Practical 8.9 -->
+  <section>
+    <h2>Practical 8.9 – Slide Toggle</h2>
+    <p id="p89">name : rollno</p>
+    <button id="slideToggle89">Slide Toggle</button>
+    <script>
+      $(function(){
+        $("#slideToggle89").click(function(){ $("#p89").slideToggle(2000); });
+      });
+    </script>
+  </section>
+
+  <!-- Practical 8.10 -->
+  <section>
+    <h2>Practical 8.10 – Mouse Event</h2>
+    <p id="p810">This is a paragraph</p>
+    <script>
+      $(function(){
+        $("#p810").mouseleave(function(){ alert("Bye! You now leave p1"); });
+      });
+    </script>
+  </section>
+
+  <!-- Practical 9.1 -->
+  <section>
+    <h2>Practical 9.1 – Animation</h2>
+    <p>name : rollno</p>
+    <img id="img91" src="Mountain.png" alt="Mountain Image" style="position:relative;">
+    <button id="btn91">Start Animation</button>
+    <script>
+      $(function(){
+        $("#btn91").click(function(){ $("#img91").animate({left:50}); });
+      });
+    </script>
+  </section>
+
+  <!-- Practical 9.2 -->
+  <section>
+    <h2>Practical 9.2 – Animate multiple CSS properties</h2>
+    <div id="div92" style="width:100px;height:100px;background:yellow;position:relative;"></div>
+    <button id="btn92">Click to Animate</button>
+    <script>
+      $(function(){
+        $("#btn92").click(function(){
+          $("#div92").animate({width:"150px",height:"150px",opacity:"0.5",left:"150px"});
+        });
+      });
+    </script>
+  </section>
+
+  <!-- Practical 9.3 -->
+  <section>
+    <h2>Practical 9.3 – Method Chaining</h2>
+    <p id="p93">name : rollno</p>
+    <button id="btn93">Click Me</button>
+    <script>
+      $(function(){
+        $("#btn93").click(function(){
+          $("#p93").css("color","blue").slideUp(2000).slideDown(2000);
+        });
+      });
+    </script>
+  </section>
+
+  <!-- Practical 9.4 -->
+  <section>
+    <h2>Practical 9.4 – Callback Function</h2>
+    <p id="p94a">name : rollno</p>
+    <p id="p94b">Welcome to MCC</p>
+    <button id="btn94">Click!</button>
+    <script>
+      $(function(){
+        $("#btn94").click(function(){
+          $("#p94a, #p94b").hide("slow", function(){
+            alert("The paragraphs are now hidden");
+          });
+        });
+      });
+    </script>
+  </section>
+
+  <!-- Practical 9.5 -->
+  <section>
+    <h2>Practical 9.5 – Get/Set Text</h2>
+    <p id="p95a">name : rollno</p>
+    <p id="p95b">MongoDB</p>
+    <button id="get95">Get</button>
+    <button id="set95">Set</button>
+    <script>
+      $(function(){
+        $("#get95").click(function(){ alert($("#p95a, #p95b").text()); });
+        $("#set95").click(function(){ $("#p95a, #p95b").text("Hello World"); });
+      });
+    </script>
+  </section>
+
+  <!-- Practical 9.6 -->
+  <section>
+    <h2>Practical 9.6 – Get/Set HTML</h2>
+    <p id="p96a"><b>name :</b><u>rollno</u></p>
+    <p id="p96b">MongoDB</p>
+    <button id="get96">Get</button>
+    <button id="set96">Set</button>
+    <script>
+      $(function(){
+        $("#get96").click(function(){ alert($("#p96a, #p96b").html()); });
+        $("#set96").click(function(){ $("#p96a, #p96b").html("<b>Hello World</b>"); });
+      });
+    </script>
+  </section>
+
+  <!-- Practical 10 – JSON -->
+  <section>
+    <h2>Practical 10 – JSON Examples</h2>
+    <div id="json-output"></div>
+    <script>
+      $(function(){
+        var data={ "name":"name","age":20,"dept":"IT" };
+        $("#json-output").append("<p>"+JSON.stringify(data)+"</p>");
+        $("#json-output").append("<p>"+JSON.stringify(data,["name","age","dept"])+"</p>");
+        $("#json-output").append("<pre>"+JSON.stringify(data,["name","age","dept"],2)+"</pre>");
+
+        var dataStr = '{"name":"name","age":20,"dept":"IT"}';
+        var obj = JSON.parse(dataStr);
+        $("#json-output").append("<p>Parsed Name: "+obj.name+"</p>");
+        for (var key in obj) {
+          $("#json-output").append("<p>"+key+" : "+obj[key]+"</p>");
+        }
+      });
+    </script>
+  </section>
+
+</body>
+</html>
